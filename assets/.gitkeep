@@ -1,0 +1,14 @@
+# Assets directory for images
+# Place images in the following structure:
+# assets/hero/bundle-cover.jpg
+# assets/hero/bundle-en.jpg
+# assets/products/book-ar.jpg
+# assets/products/book-en.jpg
+# assets/products/challenge-ar.jpg
+# assets/products/challenge-en.jpg
+# assets/products/planner-ar.jpg
+# assets/products/planner-en.jpg
+# assets/products/quotes-ar.jpg
+# assets/products/quotes-en.jpg
+# assets/products/focus-ar.jpg
+# assets/products/focus-en.jpg
