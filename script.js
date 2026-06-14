@@ -36,18 +36,18 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 // ============ CAROUSEL ============
 const slides = {
   ar: [
-    { src: 'assets/products/book-ar.jpg',      label: 'الكتاب الإلكتروني' },
-    { src: 'assets/products/challenge-ar.jpg', label: 'تحدي 30 يوماً' },
-    { src: 'assets/products/planner-ar.jpg',   label: 'المخطط اليومي' },
-    { src: 'assets/products/quotes-ar.jpg',    label: 'حزمة الاقتباسات' },
-    { src: 'assets/products/focus-ar.jpg',     label: 'نظام التركيز' },
+    { src: 'assets/products/file_00000000bc007246bd712c7767e93d5b.png', label: 'الكتاب الإلكتروني' },
+    { src: 'assets/products/file_000000000a80724693ef638762bf35b2.png', label: 'تحدي 30 يوماً' },
+    { src: 'assets/products/file_0000000042547243827210c2f219a518.png', label: 'المخطط اليومي' },
+    { src: 'assets/products/file_00000000820c71f4b809d9a9ed1ddf66.png', label: 'حزمة الاقتباسات' },
+    { src: 'assets/products/file_00000000b5b87246beb8c2338d828d26.png', label: 'نظام التركيز' },
   ],
   en: [
-    { src: 'assets/products/book-en.jpg',      label: 'E-Book' },
-    { src: 'assets/products/challenge-en.jpg', label: '30-Day Challenge' },
-    { src: 'assets/products/planner-en.jpg',   label: 'Daily Planner' },
-    { src: 'assets/products/quotes-en.jpg',    label: 'Quotes Bundle' },
-    { src: 'assets/products/focus-en.jpg',     label: 'Focus Reset System' },
+    { src: 'assets/products/96a7d611-d561-4386-aa52-d1f67c7008ed.png',  label: 'E-Book' },
+    { src: 'assets/products/file_00000000a15c7246b43753e7016fd1b9.png', label: '30-Day Challenge' },
+    { src: 'assets/products/d6fd4eae-e7c4-4c3a-a200-b74942a7bc1a.png',  label: 'Daily Planner' },
+    { src: 'assets/products/file_0000000042b47246825da33dca411305.png', label: 'Quotes Bundle' },
+    { src: 'assets/products/169aad21-f8da-4fe0-bbc2-dde57cfe882f.png',  label: 'Focus Reset System' },
   ]
 };
 
@@ -63,7 +63,7 @@ function buildCarousel(l) {
   const imgs = slides[l] || slides.ar;
   cur = 0;
   dotsEl.innerHTML = imgs.map((_, i) =>
-    `<div class="car-dot${i === 0 ? ' active' : ''}" data-i="${i}"><\/div>`
+    `<div class="car-dot${i === 0 ? ' active' : ''}" data-i="${i}"></div>`
   ).join('');
   thumbsEl.innerHTML = imgs.map((img, i) =>
     `<img src="${img.src}" alt="${img.label}" class="car-thumb${i === 0 ? ' active' : ''}" data-i="${i}" title="${img.label}">`
