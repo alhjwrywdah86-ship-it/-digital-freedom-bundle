@@ -1,1 +1,14 @@
+User-agent: *
+Allow: /
 
+# منع الملفات الحساسة (احترافي وأمان SEO)
+Disallow: /api/
+Disallow: /_next/
+Disallow: /.git/
+Disallow: /node_modules/
+
+# تحسين الزحف لمحركات البحث
+Crawl-delay: 1
+
+# خريطة الموقع (مهم جدًا)
+Sitemap: https://alhjwrywdah86-ship-it-digital-freed.vercel.app/sitemap.xml
