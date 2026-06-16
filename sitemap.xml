@@ -1,9 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- الصفحة الرئيسية -->
   <url>
     <loc>https://alhjwrywdah86-ship-it-digital-freed.vercel.app/</loc>
     <lastmod>2026-06-16</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+
+  <!-- القسم: المنتجات -->
+  <url>
+    <loc>https://alhjwrywdah86-ship-it-digital-freed.vercel.app/#products</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- القسم: معرض الأغلفة -->
+  <url>
+    <loc>https://alhjwrywdah86-ship-it-digital-freed.vercel.app/#gallery</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- القسم: كيف تحصل عليه -->
+  <url>
+    <loc>https://alhjwrywdah86-ship-it-digital-freed.vercel.app/#how</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- القسم: الأسئلة الشائعة -->
+  <url>
+    <loc>https://alhjwrywdah86-ship-it-digital-freed.vercel.app/#faq</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- القسم: تواصل معنا -->
+  <url>
+    <loc>https://alhjwrywdah86-ship-it-digital-freed.vercel.app/#contact</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
