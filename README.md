@@ -1,3 +1,4 @@
+```markdown
 # Digital Freedom Bundle - Landing Page
 
 حزمة التحرر من إدمان الهاتف - صفحة هبوط احترافية
@@ -8,35 +9,35 @@
 - ✅ تصميم حديث وسريع الاستجابة (Responsive)
 - ✅ Carousel تفاعلي للصور
 - ✅ قسم الأسئلة الشائعة (FAQ)
+- ✅ محتوى SEO عربي حول موضوع إدمان الهاتف
 - ✅ رموز انجذاب (Scroll Animations)
 - ✅ ملفات HTML + CSS + JavaScript نقية (بدون مكتبات خارجية)
 - ✅ متوافق مع جميع المتصفحات
-- ✅ سرعة تحميل عالية
+- ✅ سرعة تحميل عالية (lazy loading للصور)
+- ✅ مربوط بـ Google Analytics و Google Search Console
+- ✅ ملفات sitemap.xml و robots.txt جاهزة للفهرسة
 
 ## 📁 هيكل المجلدات
 
 ```
+
 digital-freedom-bundle/
 ├── index.html          # الملف الرئيسي
 ├── style.css           # التصميم
 ├── script.js           # التفاعلات
+├── sitemap.xml         # خريطة الموقع لمحركات البحث
+├── robots.txt          # تعليمات الفهرسة لمحركات البحث
+├── README.md
 ├── assets/
-│   ├── hero/          # صور الـ Hero
-│   │   ├── bundle-cover.jpg
-│   │   └── bundle-en.jpg
-│   └── products/      # صور المنتجات
-│       ├── book-ar.jpg
-│       ├── book-en.jpg
-│       ├── challenge-ar.jpg
-│       ├── challenge-en.jpg
-│       ├── planner-ar.jpg
-│       ├── planner-en.jpg
-│       ├── quotes-ar.jpg
-│       ├── quotes-en.jpg
-│       ├── focus-ar.jpg
-│       └── focus-en.jpg
-└── README.md
+│   ├── hero/                  # صور الـ Hero
+│   │   ├── hero-main.jpg      # الصورة الرئيسية (عربي)
+│   │   ├── hero-preview.jpg   # الصورة الرئيسية (إنجليزي)
+│   │   └── hero-author.jpg    # صورة المؤلف
+│   └── products/              # أغلفة المنتجات (عربي / إنجليزي)
+│       └── [10 ملفات صور بأسماء عشوائية مولّدة تلقائياً]
 ```
+
+> 💡 ملاحظة: أسماء ملفات الصور داخل `assets/products/` ليست بصيغة `book-ar.jpg` كما كانت موضحة سابقاً، بل أسماء عشوائية طويلة (مثل `file_00000000bc007246....png`) لأنها صادرة من أداة توليد صور. الربط الفعلي بين كل صورة والمنتج الخاص بها موجود داخل سمات `src` و `data-ar` / `data-en` في وسوم `<img>` بملف `index.html`، وليس بالاسم نفسه.
 
 ## 🚀 البدء السريع
 
@@ -73,18 +74,16 @@ cd -digital-freedom-bundle
 - رقم الواتساب: `967739981457`
 - البريد الإلكتروني: `alhjwrywdah86@gmail.com`
 
-## 🌐 النشر على GitHub Pages
+## 🌐 النشر
 
+الموقع منشور حالياً عبر **Vercel** ومرتبط بهذا المستودع على GitHub، بحيث يُحدَّث تلقائياً مع كل رفع (push) على الفرع `main`.
+
+كما يمكن نشره أيضاً عبر **GitHub Pages**:
 1. اذهب إلى إعدادات Repository
 2. انتقل إلى **Pages**
 3. اختر **Deploy from branch**
 4. اختر **main** و **root**
 5. احفظ وانتظر التفعيل
-
-الموقع سيكون متاح على:
-```
-https://alhjwrywdah86-ship-it.github.io/-digital-freedom-bundle/
-```
 
 ## 📝 المحتوى
 
@@ -95,9 +94,10 @@ https://alhjwrywdah86-ship-it.github.io/-digital-freedom-bundle/
 4. **Gallery** - معرض صور Carousel
 5. **How to Get** - خطوات الشراء والسعر
 6. **Author** - معلومات المؤلف
-7. **FAQ** - الأسئلة الشائعة
-8. **Contact** - معلومات التواصل
-9. **Footer** - تذييل الصفحة
+7. **About Topic** - محتوى عربي عن إدمان الهاتف (لدعم SEO)
+8. **FAQ** - الأسئلة الشائعة
+9. **Contact** - معلومات التواصل
+10. **Footer** - تذييل الصفحة
 
 ## 🔧 التقنيات المستخدمة
 
@@ -115,6 +115,14 @@ https://alhjwrywdah86-ship-it.github.io/-digital-freedom-bundle/
 - 🔗 روابط سلسة (Smooth Scroll)
 - 🎯 تحسين محركات البحث (SEO)
 
+## 🔍 SEO وتحليلات الموقع
+
+- الموقع مفهرس على Google Search Console
+- يحتوي على Open Graph و Twitter Card tags لمشاركة الروابط
+- مزوّد بـ Google Analytics (معرف القياس: `G-V6HCTYPYV4`)
+- يحتوي على `sitemap.xml` و `robots.txt` لتسهيل الفهرسة
+- محتوى عربي حقيقي حول "إدمان الهاتف" يدعم الفهرسة بالكلمة المفتاحية المستهدفة
+
 ## 📞 الدعم والتواصل
 
 - **واتساب:** +967739981457
@@ -127,3 +135,4 @@ https://alhjwrywdah86-ship-it.github.io/-digital-freedom-bundle/
 ---
 
 **استعد انتباهك... واستعد حياتك** 📵✨
+```
