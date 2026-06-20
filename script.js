@@ -145,3 +145,41 @@ window.addEventListener('scroll', () => {
 
 // ============ INIT ============
 buildCarousel('ar');
+(function () {
+  const stars = document.querySelectorAll('#star-rating .star');
+  let selectedRating = 0;
+
+  stars.forEach(function (star) {
+    star.addEventListener('click', function () {
+      selectedRating = parseInt(star.getAttribute('data-value'));
+      stars.forEach(function (s) {
+        const val = parseInt(s.getAttribute('data-value'));
+        s.classList.toggle('selected', val <= selectedRating);
+      });
+    });
+  });
+
+  const sendBtn = document.getElementById('send-review-btn');
+  if (sendBtn) {
+    sendBtn.addEventListener('click', function () {
+      const reviewText = document.getElementById('review-text').value.trim();
+      const isArabic = document.documentElement.getAttribute('data-lang') !== 'en';
+
+      if (selectedRating === 0) {
+        alert(isArabic ? 'يرجى اختيار التقييم بالنجوم أولاً ⭐' : 'Please select a star rating first ⭐');
+        return;
+      }
+
+      const starsEmoji = '⭐'.repeat(selectedRating);
+      let message;
+      if (isArabic) {
+        message = 'مرحباً، أرغب بمشاركة تقييمي لحزمة التحرر من إدمان الهاتف:\n\nالتقييم: ' + starsEmoji + ' (' + selectedRating + '/5)\nرأيي: ' + (reviewText || 'بدون تعليق إضافي');
+      } else {
+        message = 'Hi, I would like to share my review of the Freedom From Phone Addiction Bundle:\n\nRating: ' + starsEmoji + ' (' + selectedRating + '/5)\nFeedback: ' + (reviewText || 'No additional comment');
+      }
+
+      const encoded = encodeURIComponent(message);
+      window.open('https://wa.me/967739981457?text=' + encoded, '_blank');
+    });
+  }
+})();
