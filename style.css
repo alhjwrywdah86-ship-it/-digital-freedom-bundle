@@ -188,3 +188,42 @@ img.author-avatar {
   border: 3px solid #FBBF24;
   flex-shrink: 0;
 }
+.review-box {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+.star-rating {
+  font-size: 2.8rem;
+  margin-bottom: 1.2rem;
+  direction: ltr;
+}
+.star {
+  cursor: pointer;
+  color: #3a3f4b;
+  transition: color 0.2s, transform 0.1s;
+  display: inline-block;
+}
+.star:hover {
+  transform: scale(1.1);
+}
+.star.selected {
+  color: #FBBF24;
+}
+#review-text {
+  width: 100%;
+  min-height: 100px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #2a3344;
+  background: #1A2333;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  resize: vertical;
+}
+#review-text:focus {
+  outline: none;
+  border-color: #FBBF24;
+} 
