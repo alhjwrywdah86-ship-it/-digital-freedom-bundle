@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="description" content="استعد السيطرة — برنامج عملي لبناء علاقة أكثر توازناً مع الهاتف خلال 30 يوماً.">
+
+<!-- إعدادات التطبيق -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="استعد السيطرة">
+
 <title>استعد السيطرة | Digital Freedom</title>
 <style>
 :root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--gold:#e9bd62;--gold2:#f7d98e;--text:#f5f7fb;--muted:#aab6c8;--line:#2b3a50;--green:#75d6ad;--red:#ff8585;--radius:20px}
@@ -116,10 +127,30 @@ const map={eyebrow:['رحلتك تبدأ بخطوة صغيرة','Your journey st
 Object.entries(map).forEach(([id,v])=>{let el=document.getElementById(id);if(el)el.textContent=v[en?1:0]});document.getElementById('resetSteps').innerHTML=en?'<li>Put your phone down somewhere safe.</li><li>Take five slow, gentle breaths.</li><li>Notice three things around you.</li><li>Choose one small step to return to your task.</li>':'<li>ضع الهاتف على سطح بعيد وآمن.</li><li>خذ خمسة أنفاس بطيئة وهادئة.</li><li>لاحظ ثلاثة أشياء تراها حولك.</li><li>اختر خطوة صغيرة واحدة للعودة إلى مهمتك.</li>';document.getElementById('priority1').placeholder=en?'First priority':'الأولوية الأولى';document.getElementById('priority2').placeholder=en?'Second priority':'الأولوية الثانية';document.getElementById('priority3').placeholder=en?'Third priority':'الأولوية الثالثة';document.getElementById('planNote').placeholder=en?'What would you like to accomplish today?':'ما الذي تريد إنجازه اليوم؟';dailyQuote.textContent=(en?quotesEn:quotesAr)[new Date().getDate()%4];renderBooks();renderChallenge();updateStats();clock()}
 function dayEnglish(n){return ['Notice your habit','Set your intention','Turn off one notification','Create a phone-free space','Clear your home screen','Start your morning calmly','Take a mindful break','Review week one','Set browsing windows','Eat without scrolling','Replace one habit','Protect your sleep space','Practice delaying','One hour for what matters','Midpoint reflection','Organize your apps','Make time for people','Allow a little boredom','Use a timer','Be present today','Review notifications','Work before browsing','Take an outdoor break','Plan screen time','Practice focused work','Have a calmer evening','Share your progress','Plan for setbacks','Choose lasting habits','Celebrate your progress'][n-1]}
 function dayEnglishDesc(n){return 'Choose one small, realistic action today and notice how it feels. Keep the step manageable and repeat what works.'}
-applyLang();updateStats();clock();
+applyLang();
+updateStats();
+clock();
+
+// تسجيل Service Worker لتفعيل PWA
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", {
+        scope: "./"
+      });
+
+      console.log("Digital Freedom PWA: Service Worker registered.");
+
+      // التحقق من وجود تحديثات
+      registration.update().catch(error => {
+        console.warn("Update check failed:", error);
+      });
+
+    } catch (error) {
+      console.error("Service Worker registration failed:", error);
+    }
+  });
+}
 </script>
 </body>
-</html>'''
-path = Path("/mnt/data/istid_control_app_index.html")
-path.write_text(html, encoding="utf-8")
-print(f"Created {path} ({path.stat().st_size:,} bytes)")
+</html>
