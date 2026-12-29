@@ -1,10 +1,9 @@
-const CACHE_NAME = "digital-freedom-v2";
+const CACHE_NAME = "digital-freedom-v3";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.png",
   "./icon-96.png",
   "./icon-192.png",
   "./icon-512.png",
@@ -12,11 +11,17 @@ const FILES_TO_CACHE = [
   "./apple-touch-icon-180.png"
 ];
 
-// تثبيت التطبيق وحفظ الملفات الأساسية
+// تثبيت التطبيق وحفظ الملفات الأساسية بأمان
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES_TO_CACHE);
+    caches.open(CACHE_NAME).then(async cache => {
+      for (const file of FILES_TO_CACHE) {
+        try {
+          await cache.add(file);
+        } catch (err) {
+          console.warn("Skip caching file:", file, err);
+        }
+      }
     })
   );
 
