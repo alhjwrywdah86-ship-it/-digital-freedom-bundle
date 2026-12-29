@@ -69,7 +69,11 @@
 <section id="achievements" class="view">
  <button class="btn back" onclick="showView('home')">← <span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button><div class="section-head"><h3 id="achTitle">إنجازاتي</h3></div><div class="card"><div class="stats"><div class="stat"><strong id="achDays">0</strong><span id="achDaysLabel">أيام مكتملة</span></div><div class="stat"><strong id="achMinutes">0</strong><span id="achMinutesLabel">دقائق تركيز</span></div><div class="stat"><strong id="achRate">0%</strong><span id="achRateLabel">نسبة التحدي</span></div></div><div class="progress"><span id="achBar"></span></div><p class="muted" id="achText">كل خطوة صغيرة تُحسب.</p><button class="btn" onclick="if(confirm(lang==='ar'?'إعادة ضبط تقدمك على هذا الجهاز؟':'Reset your progress on this device?')){localStorage.removeItem(KEY);location.reload()}" id="resetDataBtn">إعادة ضبط بياناتي</button></div><div class="notice" id="privacyNotice">بيانات تقدمك تُحفظ محلياً في هذا المتصفح على جهازك. مسح بيانات المتصفح قد يحذفها.</div></section>
 </main>
-<div class="footer" id="footerText">استعد السيطرة · Digital Freedom Bundle</div>
+<div class="footer" id="footerText" style="line-height:1.9">
+  حقوق الملكية الفكرية محفوظة © 2026 | استعد السيطرة · Digital Freedom Bundle<br>
+  تطوير وإعداد: وضاح أحمد حسن الزليل<br>
+  رقم التواصل: <a href="tel:+967717763050" style="color:var(--gold2);text-decoration:none">00967717763050</a>
+</div>
 </div>
 
 <!-- عارض الكتب المحلي / الخاص -->
@@ -403,7 +407,6 @@ function applyLang(){
   resetDataBtn:['إعادة ضبط بياناتي','Reset my data'],
   privacyNotice:['بيانات تقدمك تُحفظ محلياً في هذا المتصفح على جهازك. مسح بيانات المتصفح قد يحذفها.','Your progress is stored locally in this browser on this device. Clearing browser data may delete it.'],
   readerCloseBtn:['إغلاق','Close'],
-  footerText:['استعد السيطرة · Digital Freedom Bundle','Regain Control · Digital Freedom Bundle'],
   navHome:['الرئيسية','Home'],
   navChallenge:['التحدي','Challenge'],
   navFocus:['التركيز','Focus'],
@@ -411,6 +414,9 @@ function applyLang(){
   navAchievements:['إنجازاتي','Progress']
  };
  Object.entries(map).forEach(([id,v])=>{let el=document.getElementById(id);if(el)el.textContent=v[en?1:0]});
+ document.getElementById('footerText').innerHTML = en
+  ? 'All intellectual property rights reserved © 2026 | Regain Control · Digital Freedom Bundle<br>Developed &amp; Prepared by: Waddah Ahmed Hassan Al-Zulil<br>Contact: <a href="tel:+967717763050" style="color:var(--gold2);text-decoration:none">00967717763050</a>'
+  : 'حقوق الملكية الفكرية محفوظة © 2026 | استعد السيطرة · Digital Freedom Bundle<br>تطوير وإعداد: وضاح أحمد حسن الزليل<br>رقم التواصل: <a href="tel:+967717763050" style="color:var(--gold2);text-decoration:none">00967717763050</a>';
  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.getAttribute(en?'data-en':'data-ar')});
  document.getElementById('resetSteps').innerHTML=en?'<li>Put your phone down somewhere safe.</li><li>Take five slow, gentle breaths.</li><li>Notice three things around you.</li><li>Choose one small step to return to your task.</li>':'<li>ضع الهاتف على سطح بعيد وآمن.</li><li>خذ خمسة أنفاس بطيئة وهادئة.</li><li>لاحظ ثلاثة أشياء تراها حولك.</li><li>اختر خطوة صغيرة واحدة للعودة إلى مهمتك.</li>';
  document.getElementById('priority1').placeholder=en?'First priority':'الأولوية الأولى';
