@@ -2,7 +2,7 @@
   "id": "./",
   "name": "استعد السيطرة | Digital Freedom",
   "short_name": "استعد السيطرة",
-  "description": "برنامج عملي للتحرر من إدمان الهاتف واستعادة التركيز خلال 30 يوماً",
+  "description": "برنامج عملي لبناء علاقة أكثر توازناً مع الهاتف خلال 30 يوماً.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -15,8 +15,13 @@
   "orientation": "portrait",
   "background_color": "#0b1220",
   "theme_color": "#101827",
-  "prefer_related_applications": false,
   "icons": [
+    {
+      "src": "./icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
