@@ -1,9 +1,15 @@
-const CACHE_NAME = "digital-freedom-v1";
+const CACHE_NAME = "digital-freedom-v2";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon.png",
+  "./icon-96.png",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-512-maskable.png",
+  "./apple-touch-icon-180.png"
 ];
 
 // تثبيت التطبيق وحفظ الملفات الأساسية
@@ -17,47 +23,73 @@ self.addEventListener("install", event => {
   self.skipWaiting();
 });
 
-// تفعيل النسخة الجديدة
+// تفعيل النسخة الجديدة وحذف النسخ القديمة الخاصة بهذا التطبيق فقط
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
+    caches.keys().then(keys => {
+      return Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key =>
+            key.startsWith("digital-freedom-") &&
+            key !== CACHE_NAME
+          )
           .map(key => caches.delete(key))
-      )
-    )
+      );
+    }).then(() => self.clients.claim())
   );
-
-  self.clients.claim();
 });
 
-// التعامل مع طلبات الملفات
+// تشغيل التطبيق وتوفير الملفات المحفوظة
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
 
-  const url = new URL(event.request.url);
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
 
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === "navigate") {
+  // الصفحات: الإنترنت أولاً، ثم النسخة المحفوظة
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request)
+      fetch(request)
         .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put("./index.html", copy)
-          );
+          if (response && response.ok) {
+            const copy = response.clone();
+
+            event.waitUntil(
+              caches.open(CACHE_NAME).then(cache =>
+                cache.put("./index.html", copy)
+              )
+            );
+          }
+
           return response;
         })
         .catch(() => caches.match("./index.html"))
     );
+
     return;
   }
 
+  // الملفات الأخرى: النسخة المحفوظة أولاً
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      return cached || fetch(event.request);
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(request).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(request, copy)
+            )
+          );
+        }
+
+        return response;
+      });
     })
   );
 });
