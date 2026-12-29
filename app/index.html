@@ -99,7 +99,7 @@ const planDays=[
 ];
 const quotesAr=['كل دقيقة تستعيدها من التشتت هي مساحة تعود فيها إلى حياتك.','لا تحتاج إلى الكمال؛ تحتاج إلى خطوة واعية تتكرر.','استخدم التقنية كأداة تخدم أهدافك، لا كعادة تقود يومك.','الانتباه مورد ثمين؛ امنحه لما يستحق.'];
 const quotesEn=['Every minute reclaimed from distraction gives more room to your life.','You do not need perfection; you need one mindful step repeated.','Let technology serve your goals, not control your day.','Your attention is valuable. Give it to what matters.'];
-let state=load(), selectedDay=nextDay(), lang=localStorage.getItem('df_lang')||'ar', remaining=25*60, timerId=null, resetId=null;
+let state=load(), selectedDay=nextDay(), lang=localStorage.getItem('df_lang')||'ar', sessionMinutes=25, remaining=sessionMinutes*60, timerId=null, resetId=null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{done:[],minutes:0,plans:{}}}catch(e){return{done:[],minutes:0,plans:{}}}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(state));updateStats()}
 function nextDay(){for(let i=1;i<=30;i++)if(!state.done.includes(i))return i;return 30}
@@ -109,11 +109,11 @@ function updateStats(){let n=state.done.length;document.getElementById('doneStat
 function renderChallenge(){let list=document.getElementById('dayList');list.innerHTML='';for(let i=1;i<=30;i++){let b=document.createElement('button');b.className='day'+(state.done.includes(i)?' done':'')+(selectedDay===i?' current':'');b.textContent=(state.done.includes(i)?'✓ ':'')+i;b.onclick=()=>{selectedDay=i;renderChallenge()};list.appendChild(b)}let d=planDays[selectedDay-1];document.getElementById('dayHeading').textContent=(lang==='ar'?'اليوم ':'Day ')+selectedDay+' — '+(lang==='ar'?d[0]:dayEnglish(selectedDay));document.getElementById('dayDescription').textContent=lang==='ar'?d[1]:dayEnglishDesc(selectedDay);document.getElementById('dayCheck').checked=state.done.includes(selectedDay)}
 function toggleDay(){let i=selectedDay;if(state.done.includes(i))state.done=state.done.filter(x=>x!==i);else state.done.push(i);persist();renderChallenge();renderAchievements();toast(lang==='ar'?'تم تحديث تقدمك':'Progress updated')}
 function selectToday(){selectedDay=nextDay();renderChallenge()}
-function setTimer(m){pauseTimer();remaining=m*60;clock()}
+function setTimer(m){pauseTimer();sessionMinutes=m;remaining=m*60;clock()}
 function clock(){document.getElementById('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
-function startTimer(){if(timerId)return;timerId=setInterval(()=>{remaining--;clock();if(remaining<=0){pauseTimer();state.minutes+=Math.round(Number(document.getElementById('clock').dataset.session||25));persist();toast(lang==='ar'?'أحسنت! اكتملت جلسة التركيز':'Well done! Focus session completed');}},1000);document.getElementById('clock').dataset.session=Math.ceil(remaining/60)}
+function startTimer(){if(timerId)return;const completedMinutes=sessionMinutes;timerId=setInterval(()=>{remaining--;clock();if(remaining<=0){pauseTimer();state.minutes+=completedMinutes;remaining=sessionMinutes*60;clock();persist();toast(lang==='ar'?'أحسنت! اكتملت جلسة التركيز':'Well done! Focus session completed');}},1000)}
 function pauseTimer(){if(timerId){clearInterval(timerId);timerId=null}}
-function resetTimer(){pauseTimer();remaining=25*60;clock()}
+function resetTimer(){pauseTimer();sessionMinutes=25;remaining=sessionMinutes*60;clock()}
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function loadPlan(){let p=state.plans[todayKey()]||{};['priority1','priority2','priority3','planNote'].forEach(k=>document.getElementById(k).value=p[k]||'');document.getElementById('todayDate').textContent=new Date().toLocaleDateString(lang==='ar'?'ar':'en',{weekday:'short',month:'short',day:'numeric'})}
 function savePlan(){state.plans[todayKey()]={priority1:priority1.value,priority2:priority2.value,priority3:priority3.value,planNote:planNote.value};persist();document.getElementById('planSaved').textContent=lang==='ar'?'تم حفظ مخطط اليوم على جهازك.':'Today’s plan saved on this device.'}
