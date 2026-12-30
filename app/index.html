@@ -302,20 +302,27 @@ document.getElementById('pdfPicker').addEventListener('change',async e=>{
 });
 async function renderPdfPage(num){
  if(!currentPdfDoc)return;
- document.getElementById('pdfLoading').style.display='block';
- const page=await currentPdfDoc.getPage(num);
- const canvas=document.getElementById('pdfCanvas');
- const ctx=canvas.getContext('2d');
- const wrapWidth=Math.max(300,document.getElementById('pdfViewerWrap').clientWidth-24);
- const viewportBase=page.getViewport({scale:1});
- const scale=Math.min(2,wrapWidth/viewportBase.width);
- const viewport=page.getViewport({scale});
- canvas.width=viewport.width;
- canvas.height=viewport.height;
- await page.render({canvasContext:ctx,viewport}).promise;
- document.getElementById('pdfPageInfo').textContent=num+' / '+currentPdfDoc.numPages;
- document.getElementById('pdfLoading').style.display='none';
- document.getElementById('pdfViewerWrap').scrollTop=0;
+ const loading=document.getElementById('pdfLoading');
+ loading.style.display='block';
+ loading.textContent=lang==='ar'?'جاري تحميل الصفحة…':'Loading page…';
+ try{
+  const page=await currentPdfDoc.getPage(num);
+  const canvas=document.getElementById('pdfCanvas');
+  const ctx=canvas.getContext('2d');
+  const wrapWidth=Math.max(300,document.getElementById('pdfViewerWrap').clientWidth-24);
+  const viewportBase=page.getViewport({scale:1});
+  const scale=Math.min(2,wrapWidth/viewportBase.width);
+  const viewport=page.getViewport({scale});
+  canvas.width=viewport.width;
+  canvas.height=viewport.height;
+  await page.render({canvasContext:ctx,viewport}).promise;
+  document.getElementById('pdfPageInfo').textContent=num+' / '+currentPdfDoc.numPages;
+  loading.style.display='none';
+  document.getElementById('pdfViewerWrap').scrollTop=0;
+ }catch(err){
+  loading.style.display='block';
+  loading.textContent=lang==='ar'?'تعذر رسم هذه الصفحة من الملف.':'Could not render this page.';
+ }
 }
 async function changePdfPage(delta){
  if(!currentPdfDoc)return;
@@ -329,7 +336,7 @@ async function openBook(book){
  const privateUrl=(PRIVATE_BOOK_URLS[book.id]||'').trim();
  let pdfSource=null;
  if(rec && rec.blob){
-  pdfSource={data:await rec.blob.arrayBuffer()};
+  pdfSource={data:new Uint8Array(await rec.blob.arrayBuffer())};
  }else if(privateUrl){
   pdfSource={url:privateUrl};
  }else{
@@ -340,23 +347,39 @@ async function openBook(book){
   toast(lang==='ar'?'تحقق من اتصال الإنترنت لتحميل قارئ الكتب':'Check internet connection to load PDF reader');
   return;
  }
- pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const loading=document.getElementById('pdfLoading');
  document.getElementById('readerTitle').textContent=book.title;
+ document.getElementById('pdfPageInfo').textContent='1 / 1';
  document.getElementById('readerModal').classList.add('open');
- document.getElementById('pdfLoading').style.display='block';
+ loading.style.display='block';
+ loading.textContent=lang==='ar'?'جاري تحميل الكتاب…':'Loading book…';
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const loadWithTimeout=(params,ms)=>Promise.race([
+  pdfjsLib.getDocument(params).promise,
+  new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),ms))
+ ]);
  try{
-  currentPdfDoc=await pdfjsLib.getDocument(pdfSource).promise;
+  try{
+   currentPdfDoc=await loadWithTimeout(Object.assign({},pdfSource),8000);
+  }catch(firstErr){
+   currentPdfDoc=await loadWithTimeout(Object.assign({},pdfSource,{disableWorker:true}),20000);
+  }
   currentPdfPage=1;
   await renderPdfPage(1);
  }catch(err){
-  document.getElementById('pdfLoading').style.display='none';
-  toast(lang==='ar'?'تعذر قراءة ملف PDF':'Could not render PDF');
+  currentPdfDoc=null;
+  loading.style.display='block';
+  loading.textContent=lang==='ar'
+   ?'تعذر فتح هذا الملف داخل التطبيق (قد يكون مشفراً أو تالفاً). جرّب استيراد نسخة PDF أخرى.'
+   :'Could not open this PDF inside the app (it may be encrypted or corrupted). Try another PDF.';
  }
 }
 function closeReader(){
  document.getElementById('readerModal').classList.remove('open');
  currentPdfDoc=null;
  currentPdfPage=1;
+ const loading=document.getElementById('pdfLoading');
+ if(loading)loading.style.display='none';
  const canvas=document.getElementById('pdfCanvas');
  if(canvas){
   const ctx=canvas.getContext('2d');
