@@ -1,4 +1,4 @@
-const CACHE_NAME = "digital-freedom-v6";
+const CACHE_NAME = "digital-freedom-v7";
 
 const FILES_TO_CACHE = [
   "./",
